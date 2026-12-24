@@ -1,123 +1,115 @@
-# Forge - A new way of building dashboards
+<div align="center">
 
-![Dashboard Preview](/public/example_layout.png)
+<img width="88" src="public/icon.png" alt="Forge logo">
 
-## Overview
+# Forge
 
-Forge brings your most important dashboards and tools into a single self-hostable app, so you do not have to juggle multiple websites or programs. Track meetings and email, monitor GitHub activity, manage tasks, embed websites, follow crypto prices, check the weather, or write rich notes from one customizable workspace.
+A new way of building dashboards
 
-## Features
+[![Stars](https://img.shields.io/github/stars/mvriu5/forge?style=flat&color=e8622c&labelColor=151515&logo=github&logoColor=white)](https://github.com/mvriu5/forge)
+[![Last commit](https://img.shields.io/github/last-commit/mvriu5/forge?style=flat&color=e8622c&labelColor=151515)](https://github.com/mvriu5/forge/commits)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-e8622c?style=flat&labelColor=151515&logo=nextdotjs&logoColor=white)](package.json)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Drizzle-e8622c?style=flat&labelColor=151515&logo=postgresql&logoColor=white)](drizzle.config.ts)
 
-- **Customizable dashboards**: Drag, drop, and resize widgets to create layouts that match your workflow.
-- **Multiple dashboards**: Organize widgets across separate contexts like work, personal, planning, or monitoring.
-- **13 widgets**: Use Meetings, Inbox, GitHub, Todos, Kanban, Bookmarks, Crypto, Weather, and more.
-- **Widget marketplace**: Search widgets by name, description, or tag, filter by category, and add them from one dialog.
-- **Keyboard-friendly widget search**: Focus the search field, press `ArrowDown` to enter the results, and use arrow keys to move through widget cards.
-- **Realtime notifications**: Receive and store user-scoped notification events through Upstash Redis and Realtime.
-- **Theming**: Customize the dashboard experience with app themes.
-- **Responsive design**: Use Forge from desktop, tablet, or mobile layouts.
-- **Self-hosted**: Keep control over your data by hosting Forge on your own infrastructure.
-- **OAuth integrations**: Connect services like Google, GitHub, Notion, and Coinbase where configured.
+[Widgets](#widgets) | [Self-hosting](#self-hosting) | [Environment variables](#environment-variables) | [API reference](#api-reference)
+
+<img width="860" src="public/mockup.png" alt="A Forge dashboard with inbox, clock, countdown, GitHub, meetings, weather and todos">
+
+</div>
+
+Forge brings your most important dashboards and tools into a single self-hostable app, so you do not have to juggle multiple websites or programs. Your data stays on your own infrastructure.
 
 ## Widgets
 
-- **Meetings**: Connect your Google account and see upcoming meetings.
-- **Inbox**: Connect Gmail and view email in one place.
-- **Crypto**: Track Coinbase-backed crypto markets and price movement.
-- **Weather**: View local forecasts.
-- **GitHub**: Browse repositories, issues, and pull requests.
-- **GitHub Heatmap**: Visualize GitHub contributions over time.
-- **Markdown Editor**: Draft notes, documentation, or blog posts inline.
-- **Bookmark**: Store favorite websites and quick links.
-- **Todo**: Manage tasks and to-dos.
-- **Kanban Board**: Organize tasks in a Kanban-style board.
-- **Clock**: Keep track of the current time.
-- **Countdown**: Count down to a future event.
-- **Frame**: Embed content from another website in an iframe.
+| Meetings | Inbox | GitHub |
+|:---:|:---:|:---:|
+| <img src="public/meetings_preview.svg" alt="Meetings widget"> | <img src="public/inbox_preview.svg" alt="Inbox widget"> | <img src="public/github_preview.svg" alt="GitHub widget"> |
+| Upcoming meetings from your Google account | Gmail in one place | Repositories, issues and pull requests |
+| **GitHub Heatmap** | **Todo** | **Kanban Board** |
+| <img src="public/githubheatmap_preview.svg" alt="GitHub Heatmap widget"> | <img src="public/todo_preview.svg" alt="Todo widget"> | <img src="public/kanban_preview.svg" alt="Kanban widget"> |
+| Your contributions over time | Tasks and to-dos | Tasks in columns |
+| **Markdown Editor** | **Bookmark** | **Crypto** |
+| <img src="public/editor_preview.svg" alt="Editor widget"> | <img src="public/bookmark_preview.svg" alt="Bookmark widget"> | <img src="public/crypto_preview.svg" alt="Crypto widget"> |
+| Notes, documentation or blog posts | Favorite websites and quick links | Coinbase markets and price movement |
+| **Clock** | **Countdown** | **Weather** |
+| <img src="public/clock_preview.svg" alt="Clock widget"> | <img src="public/countdown_preview.svg" alt="Countdown widget"> | <img src="public/weather_preview.svg" alt="Weather widget"> |
+| The current time | Time left to an event | Local forecast |
 
-## Tech Stack
+The 13th widget is **Frame**. It embeds any other website in an iframe, for everything that has no widget of its own.
 
-- **Framework**: Next.js
-- **Styling**: Tailwind CSS
-- **Database**: PostgreSQL
-- **Realtime Notifications**: Upstash Redis and Upstash Realtime
-- **ORM**: Drizzle
-- **Formatter/Linter**: Biome
-- **Data Fetching**: React Query
-- **Authentication**: BetterAuth
-- **Validation**: Zod
-- **API Reference**: Scalar
+## Building a dashboard
 
-## Self-Hosting
+- Drag, drop and resize widgets, with separate layouts for desktop, tablet and mobile
+- Keep several dashboards, for example for work, personal, planning or monitoring
+- Find widgets in the marketplace by name, description or tag, or filter by category
+- Light, dark or system theme
+- Realtime notifications that are stored per user
 
-Forge is designed to be fully self-hostable. Here's how you can set up your own instance.
+| Shortcut | Action |
+|---|---|
+| <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>E</kbd> | Edit the current dashboard |
+| <kbd>Down</kbd> in the widget search | Jump into the results, then move with the arrow keys |
 
-### Prerequisites
+## Self-hosting
 
-- Node.js v18 or later
-- A PostgreSQL database
-- A Redis instance, for example Upstash Redis
-- Optional OAuth applications for GitHub, Google, Notion, and Coinbase integrations
+You need Node.js 20.9 or later and a PostgreSQL database. Redis (for example Upstash) is only needed for notifications, OAuth apps only for the widgets that use them.
 
-### Setup
+```bash
+git clone https://github.com/mvriu5/forge.git
+cd forge
+npm install
+```
 
-1. **Clone the repository:**
+Create a `.env` file in the root of the project:
 
-    ```bash
-    git clone https://github.com/mvriu5/forge.git
-    cd forge
-    ```
+```env
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=a-strong-random-string
+DATABASE_URI=postgresql://user:password@localhost:5432/forge
+```
 
-2. **Install dependencies:**
+Create the tables and start the app:
 
-    ```bash
-    npm install
-    ```
+```bash
+npx drizzle-kit push
+npm run build
+npm run start
+```
 
-3. **Set up environment variables:**
+Forge now runs on the URL from `NEXT_PUBLIC_APP_URL`.
 
-    Create a `.env` file in the root of the project and fill it with the necessary values. See the table below for the supported environment variables.
+## Environment variables
 
-4. **Run database migrations:**
+| Variable | Description | Needed for |
+|---|---|---|
+| `NEXT_PUBLIC_APP_URL` | The public URL of your application | Always |
+| `BETTER_AUTH_URL` | Full BetterAuth URL, usually the same as the application | Always |
+| `BETTER_AUTH_SECRET` | Secret key for session encryption, a strong random string | Always |
+| `DATABASE_URI` | PostgreSQL connection string | Always |
+| `BLOB_READ_WRITE_TOKEN` | Token for your blob storage, for example Vercel Blob | File uploads |
+| `NEXT_PUBLIC_NOTIFICATIONS_ENABLED` | Set to `true` to show notifications in the app | Notifications |
+| `UPSTASH_REDIS_REST_URL` | REST URL of your Upstash Redis instance | Notifications |
+| `UPSTASH_REDIS_REST_TOKEN` | Access token of your Upstash Redis instance | Notifications |
 
-    ```bash
-    npx drizzle-kit push
-    ```
+<details>
+<summary>Integrations: GitHub, Google, Notion and Coinbase</summary>
 
-5. **Start the application:**
+| Variable | Description |
+|---|---|
+| `GITHUB_CLIENT_ID` | Client ID of the GitHub OAuth app used by the GitHub widgets |
+| `GITHUB_CLIENT_SECRET` | Client secret of the GitHub OAuth app |
+| `GOOGLE_CLIENT_ID` | Client ID from Google Cloud for Calendar and Gmail |
+| `GOOGLE_CLIENT_SECRET` | Client secret from Google Cloud |
+| `NOTION_CLIENT_ID` | Client ID of your Notion integration |
+| `NOTION_CLIENT_SECRET` | Client secret of your Notion integration |
+| `COINBASE_CLIENT_ID` | API key for the Coinbase Exchange crypto widget |
+| `COINBASE_CLIENT_SECRET` | Base64 API secret for Coinbase Exchange |
+| `COINBASE_PASSPHRASE` | Passphrase of the Coinbase Exchange API key |
 
-    ```bash
-    npm run dev
-    ```
-
-6. **Open Forge:**
-
-    Visit the URL configured in `NEXT_PUBLIC_APP_URL`, usually `http://localhost:3000` during local development.
-
-### Environment Variables
-
-| Variable | Description | Required |
-| --- | --- | --- |
-| `NEXT_PUBLIC_APP_URL` | The public URL of your application, for example `http://localhost:3000`. | Yes |
-| `BETTER_AUTH_SECRET` | Secret key for session encryption with BetterAuth. Generate a strong random string. | Yes |
-| `BETTER_AUTH_URL` | Full BetterAuth URL, usually the same base URL as the application. | Yes |
-| `DATABASE_URI` | PostgreSQL connection string. | Yes |
-| `UPSTASH_REDIS_REST_URL` | REST URL for your Upstash Redis instance. | Yes |
-| `UPSTASH_REDIS_REST_TOKEN` | Access token for your Upstash Redis instance. | Yes |
-| `BLOB_READ_WRITE_TOKEN` | Token for your blob storage solution, for example Vercel Blob. Needed for file uploads. | Yes |
-| `GITHUB_CLIENT_ID` | Client ID for the GitHub OAuth app used by GitHub widgets. | Optional |
-| `GITHUB_CLIENT_SECRET` | Client secret for the GitHub OAuth app. | Optional |
-| `GOOGLE_CLIENT_ID` | Client ID from Google Cloud for Calendar and Gmail integrations. | Optional |
-| `GOOGLE_CLIENT_SECRET` | Client secret from Google Cloud. | Optional |
-| `NOTION_CLIENT_ID` | Client ID for your Notion integration. | Optional |
-| `NOTION_CLIENT_SECRET` | Client secret for your Notion integration. | Optional |
-| `COINBASE_CLIENT_ID` | API key for Coinbase Exchange crypto widgets. | Optional |
-| `COINBASE_CLIENT_SECRET` | Base64 API secret for Coinbase Exchange. | Optional |
-| `COINBASE_PASSPHRASE` | Passphrase for the Coinbase Exchange API key. | Optional |
+</details>
 
 ## Development
-
-Useful commands:
 
 ```bash
 npm run dev        # Start the Next.js dev server
@@ -126,27 +118,17 @@ npm run typecheck  # Run TypeScript checks without emitting files
 npm run lint       # Run Biome linting
 npm run format     # Format files with Biome
 npm run check      # Run Biome formatting/lint checks
+npm run storybook  # Browse the widgets in Storybook
 ```
 
-## API Reference
+Built with Next.js, Tailwind CSS, Drizzle, React Query, BetterAuth, Zod, Biome, Scalar and Upstash Realtime.
 
-Forge serves an interactive Scalar API reference at `/reference`. The reference reads its OpenAPI document from `/openapi.json`, so keep `public/openapi.json` in sync whenever API routes are added or changed.
+### API reference
 
-During local development, start the app and open:
-
-```text
-http://localhost:3000/reference
-```
+Forge serves an interactive Scalar API reference at `/reference`, during local development at `http://localhost:3000/reference`. It reads its OpenAPI document from `/openapi.json`, so keep `public/openapi.json` in sync whenever API routes are added or changed.
 
 ## Contributing
 
-Have a bug report, feature request, or question? Please open an issue in this repository:
-<https://github.com/mvriu5/forge/issues>
+Have a bug report, feature request or question? Please [open an issue](https://github.com/mvriu5/forge/issues).
 
-## License
-
-This project is licensed under the **MIT License**.
-
----
-
-*Maintainer: [@mvriu5](https://github.com/mvriu5)*
+<div align="center"><sub>MIT License | Maintained by <a href="https://github.com/mvriu5">@mvriu5</a></sub></div>
